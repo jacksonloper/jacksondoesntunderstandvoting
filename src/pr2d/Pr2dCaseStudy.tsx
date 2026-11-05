@@ -1,5 +1,7 @@
 import { useMemo, useState, type PointerEvent } from 'react'
-import { MAX_STARS, mixture, runElection } from './starPrSim'
+import { useCssVars } from '../useCssVars.ts'
+import { MAX_STARS, mixture, runElection } from './sim.ts'
+import './pr2d.css'
 
 const N_VOTERS = 600
 const N_CANDIDATES = 10
@@ -26,7 +28,10 @@ function rampColor(t: number) {
 const pct = (x: number) => `${Math.round(x * 100)}%`
 const stars = (n: number) => `${n}★`
 
-function StarPrCase() {
+const CSS_VARS = ['mode'] as const
+
+function Pr2dCaseStudy() {
+  const dark = useCssVars(CSS_VARS).mode === 'dark'
   const [seed, setSeed] = useState(9)
   const [hover, setHover] = useState<number | null>(null)
 
@@ -62,8 +67,12 @@ function StarPrCase() {
   const lo = Math.min(...el.happiness)
   const hi = Math.max(...el.happiness)
   const voterDots = useMemo(() => {
-    // The ramp spans the observed range so differences between voters show.
-    const shade = (h: number) => rampColor(hi > lo ? (h - lo) / (hi - lo) : 1)
+    // The ramp spans the observed range so differences between voters show,
+    // and runs toward the page colour at the unhappy end in either theme.
+    const shade = (h: number) => {
+      const t = hi > lo ? (h - lo) / (hi - lo) : 1
+      return rampColor(dark ? 1 - t : t)
+    }
     return el.voters.map((v, i) => (
         <circle
           key={i}
@@ -71,11 +80,11 @@ function StarPrCase() {
           cy={view.y(v.y)}
           r={4}
           fill={shade(el.happiness[i])}
-          stroke="#ffffff"
+          stroke="var(--surface)"
           strokeWidth={1}
         />
     ))
-  }, [el, view, lo, hi])
+  }, [el, view, lo, hi, dark])
 
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -105,8 +114,10 @@ function StarPrCase() {
   const hv = hover === null ? null : el.voters[hover]
 
   return (
-    <>
-      <p>
+    <article className="article pr2d">
+      <p className="kicker">Case study 2</p>
+      <h1>Who is happy with three STAR-PR winners?</h1>
+      <p className="lede">
         {N_VOTERS} voters are drawn from a mixture of {mixture.length} Gaussians
         in a 2D political-preference space, and so are {N_CANDIDATES}{' '}
         candidates. Each voter gives their nearest candidate {MAX_STARS} stars,
@@ -115,7 +126,7 @@ function StarPrCase() {
         harmonic happiness with the winning set.
       </p>
 
-      <div className="filter-row">
+      <div className="pr2d-controls">
         <label>
           Electorate seed{' '}
           <input
@@ -144,36 +155,36 @@ function StarPrCase() {
         </div>
       </section>
 
-      <section className="case-card plot-card">
-        <h2>Who is happy with the three winners?</h2>
-        <div className="plot-legend">
-          <span className="legend-item">
+      <h2>Who is happy with the three winners?</h2>
+      <div className="panel">
+        <div className="pr2d-legend">
+          <span>
             <span>{lo.toFixed(2)} least happy</span>
             <span
-              className="ramp-bar"
+              className="pr2d-ramp"
               style={{
                 background: `linear-gradient(to right, ${[0, 0.25, 0.5, 0.75, 1]
-                  .map(rampColor)
+                  .map((t) => rampColor(dark ? 1 - t : t))
                   .join(',')})`,
               }}
             />
             <span>{hi.toFixed(2)} happiest voter</span>
           </span>
-          <span className="legend-item">
+          <span>
             <svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true">
-              <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="#191919" />
+              <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="var(--ink)" />
             </svg>
             winner
           </span>
-          <span className="legend-item">
+          <span>
             <svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true">
-              <circle r="4.5" fill="#ffffff" stroke="#191919" strokeWidth="1.5" />
+              <circle r="4.5" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.5" />
             </svg>
             other candidate
           </span>
         </div>
 
-        <div className="plot-wrap">
+        <div className="pr2d-plot">
           <svg
             viewBox={`0 0 ${SIZE} ${SIZE}`}
             role="img"
@@ -182,7 +193,7 @@ function StarPrCase() {
             onPointerLeave={() => setHover(null)}
           >
             {view.ticks.map((t) => (
-              <g key={t} stroke="#e7e7e7" strokeWidth={1}>
+              <g key={t} stroke="var(--grid)" strokeWidth={1}>
                 <line x1={view.x(t)} x2={view.x(t)} y1={0} y2={SIZE} />
                 <line y1={view.y(t)} y2={view.y(t)} x1={0} x2={SIZE} />
               </g>
@@ -200,7 +211,7 @@ function StarPrCase() {
                 cy={view.y(hv.y)}
                 r={7}
                 fill="none"
-                stroke="#191919"
+                stroke="var(--ink)"
                 strokeWidth={2}
               />
             )}
@@ -216,12 +227,12 @@ function StarPrCase() {
                       width={14}
                       height={14}
                       transform="rotate(45)"
-                      fill="#191919"
-                      stroke="#ffffff"
+                      fill="var(--ink)"
+                      stroke="var(--surface)"
                       strokeWidth={2}
                     />
                   ) : (
-                    <circle r={5} fill="#ffffff" stroke="#191919" strokeWidth={1.5} />
+                    <circle r={5} fill="var(--surface)" stroke="var(--ink)" strokeWidth={1.5} />
                   )}
                   <text
                     x={won ? 14 : 9}
@@ -237,7 +248,7 @@ function StarPrCase() {
           </svg>
           {hover !== null && hv && (
             <div
-              className="tooltip"
+              className="pr2d-tip"
               style={{
                 left: `${(view.x(hv.x) / SIZE) * 100}%`,
                 top: `${(view.y(hv.y) / SIZE) * 100}%`,
@@ -261,17 +272,17 @@ function StarPrCase() {
           sorted best-first and weighted 1, ½, ⅓, divided by the maximum
           possible. Hover a voter to see their ballot for the winners.
         </p>
-      </section>
+      </div>
 
-      <section className="case-card">
-        <h2>Tally</h2>
+      <h2>The count, round by round</h2>
+      <div className="panel">
         <p>
           Each round the candidate with the most weighted stars takes a seat,
           and one quota ({N_VOTERS / SEATS} ballots) of their strongest
           supporters is used up before the next round.
         </p>
         <div className="table-scroll">
-          <table>
+          <table className="data">
             <thead>
               <tr>
                 <th>Candidate</th>
@@ -305,9 +316,9 @@ function StarPrCase() {
             </tbody>
           </table>
         </div>
-      </section>
-    </>
+      </div>
+    </article>
   )
 }
 
-export default StarPrCase
+export default Pr2dCaseStudy
