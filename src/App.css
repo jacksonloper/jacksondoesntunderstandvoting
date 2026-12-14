@@ -190,3 +190,15 @@ table.data td:first-child {
   color: var(--ink-2);
   font-size: 0.9rem;
 }
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8em;
+  margin-right: 0.45em;
+  vertical-align: 0.1em;
+}

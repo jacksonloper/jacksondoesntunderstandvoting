@@ -46,7 +46,7 @@ function useTheme(): [Theme, (t: Theme) => void] {
   return [theme, setTheme]
 }
 
-export const caseStudies = [
+const caseStudies = [
   {
     route: 'yee',
     number: 1,
