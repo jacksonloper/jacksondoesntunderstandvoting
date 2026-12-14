@@ -74,3 +74,176 @@ h1 {
   gap: 0.5rem;
   align-items: center;
 }
+
+.case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.case-nav a {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  color: #111827;
+  text-decoration: none;
+  background: #ffffff;
+}
+
+.case-nav a[aria-current='page'] {
+  background: #111827;
+  border-color: #111827;
+  color: #ffffff;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.filter-row input {
+  width: 5rem;
+  padding: 0.3rem 0.4rem;
+  font: inherit;
+}
+
+.filter-row button {
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  border: 1px solid #c2c2c2;
+  border-radius: 0.4rem;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.stat-row {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.stat {
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.stat-label,
+.note,
+.plot-legend {
+  color: #666666;
+  font-size: 0.875rem;
+}
+
+.plot-card {
+  background: #ffffff;
+}
+
+.case-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.plot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ramp-bar {
+  width: 6rem;
+  height: 0.6rem;
+  border-radius: 0.3rem;
+}
+
+.plot-wrap {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.plot-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+}
+
+.axis-title {
+  fill: #666666;
+  font-size: 12px;
+}
+
+.cand-label {
+  fill: #191919;
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.cand-label.won {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  padding: 0.4rem 0.6rem;
+  background: #ffffff;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 0.4rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.35rem 0.6rem;
+  text-align: right;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+th:first-child,
+td:first-child,
+th:last-child,
+td:last-child {
+  text-align: left;
+}
+
+tr.won td {
+  font-weight: 700;
+}
