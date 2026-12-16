@@ -1,0 +1,82 @@
+.pr2d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 1rem 0;
+  font-size: 0.93rem;
+}
+.pr2d-controls input {
+  width: 5rem;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.pr2d-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+.pr2d-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.pr2d-ramp {
+  width: 6rem;
+  height: 0.6rem;
+  border-radius: 0.3rem;
+}
+.pr2d-plot {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.pr2d-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+}
+.pr2d-plot .axis-title {
+  fill: var(--muted);
+  font-size: 12px;
+}
+.pr2d-plot .cand-label {
+  fill: var(--ink);
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.pr2d-plot .cand-label.won {
+  font-weight: 700;
+  font-size: 14px;
+}
+.pr2d-tip {
+  position: absolute;
+  pointer-events: none;
+  padding: 0.4rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.pr2d table.data {
+  width: 100%;
+}
+.pr2d table.data td:last-child,
+.pr2d table.data th:last-child {
+  text-align: left;
+}
+.pr2d tr.won td {
+  font-weight: 700;
+}
